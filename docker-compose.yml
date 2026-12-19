@@ -1,0 +1,13 @@
+services:
+  dayz:
+    build: .
+    container_name: dayz-server
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "2302:2302/udp"
+      - "27016:27016/udp"
+    volumes:
+      - ./server:/home/steam/dayz
+      - ./steam-home:/home/steam/Steam
+    stop_grace_period: 30s
